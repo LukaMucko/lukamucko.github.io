@@ -1,7 +1,7 @@
 ---
 const defaultTitle = "Luka Mucko";
 const defaultDescription =
-	"Scientific intern at AITHYRA working on crystal structure prediction, SCF, DFT, and scientific machine learning.";
+	"PhD student at the University of Toronto and Vector Institute working on scientific machine learning.";
 const {
 	title = defaultTitle,
 	description = defaultDescription,
@@ -65,21 +65,34 @@ const {
 <style is:global>
 	:root {
 		--page-width: 1200px;
-		--bg-color: #1b211a;
-		--text-color: #ebd5ab;
-		--shadow-color: #628141;
-		--accent-color: #8bae66;
-		--code-bg: #101510;
-		--code-border: #628141;
-		--code-shadow: #8bae66;
-		--code-keyword: #8bae66;
-		--code-string: #ebd5ab;
-		--code-number: #c7d18b;
-		--code-func: #8bae66;
-		--code-comment: #7a8964;
-		--code-operator: #ebd5ab;
-		--code-constant: #8bae66;
-		--code-type: #ebd5ab;
+		--moss-0: #dfe3d3;
+		--moss-25: #a6b79c;
+		--moss-50: #5d765d;
+		--moss-75: #223225;
+		--moss-100: #090d0a;
+		--gradient-moss-light: linear-gradient(
+			180deg,
+			var(--moss-0) 0%,
+			var(--moss-25) 25%,
+			var(--moss-50) 50%,
+			var(--moss-75) 75%,
+			var(--moss-100) 100%
+		);
+		--bg-color: var(--moss-100);
+		--text-color: var(--moss-0);
+		--shadow-color: var(--moss-50);
+		--accent-color: var(--moss-25);
+		--code-bg: #0c120d;
+		--code-border: var(--moss-50);
+		--code-shadow: var(--moss-25);
+		--code-keyword: var(--moss-25);
+		--code-string: var(--moss-0);
+		--code-number: #c4d0bb;
+		--code-func: var(--moss-25);
+		--code-comment: #6f856f;
+		--code-operator: var(--moss-0);
+		--code-constant: var(--moss-25);
+		--code-type: var(--moss-0);
 		--shiki-foreground: var(--text-color);
 		--shiki-background: var(--code-bg);
 		--shiki-color-text: var(--text-color);
@@ -110,10 +123,10 @@ const {
 	}
 
 	html.dark {
-		--bg-color: #1b211a;
-		--text-color: #ebd5ab;
-		--shadow-color: #628141;
-		--accent-color: #8bae66;
+		--bg-color: var(--moss-100);
+		--text-color: var(--moss-0);
+		--shadow-color: var(--moss-50);
+		--accent-color: var(--moss-25);
 	}
 
 	html[data-theme="pthalo"] {
@@ -123,16 +136,11 @@ const {
 	html {
 		height: 100%;
 		width: 100%;
-		background-image: linear-gradient(
-			135deg,
-			#1b211a 0%,
-			#364232 100%
-		);
-		background-attachment: fixed;
+		background-color: var(--moss-100);
 	}
 
 	body {
-		background-color: var(--bg-color);
+		background-color: transparent;
 		color: var(--text-color);
 		font-family: "Courier New", Courier, monospace;
 		transition:
@@ -144,6 +152,36 @@ const {
 		width: 100%;
 		overflow-x: hidden;
 		position: relative;
+		isolation: isolate;
+	}
+
+	/* Moss light atmospheric gradient (dark-dominant for readability) */
+	body::before {
+		content: "";
+		position: fixed;
+		inset: 0;
+		z-index: -2;
+		pointer-events: none;
+		background:
+			radial-gradient(
+				ellipse 80% 55% at 85% -10%,
+				rgba(223, 227, 211, 0.24) 0%,
+				rgba(166, 183, 156, 0.17) 30%,
+				rgba(93, 118, 93, 0.11) 58%,
+				transparent 82%
+			),
+			radial-gradient(
+				ellipse 60% 45% at 10% 0%,
+				rgba(93, 118, 93, 0.22) 0%,
+				transparent 70%
+			),
+			linear-gradient(
+				165deg,
+				#3a4d3b 0%,
+				var(--moss-75) 30%,
+				#121b14 64%,
+				var(--moss-100) 100%
+			);
 	}
 
 	/* Global Code Styles */
